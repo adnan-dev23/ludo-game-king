@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADNAN SHAH</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #e52521;
+            --green: #009944;
+            --yellow: #ffde00;
+            --blue: #22a7f0;
+            --gold: #ffd700;
+            --gold-dark: #d97706;
+            --royal-blue: #0a2a5e;
+            --royal-light: #1e64b7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 50% 30%, rgba(30, 100, 183, 0.55) 0%, transparent 60%),
+                repeating-linear-gradient(
+                    -25deg,
+                    rgba(255, 255, 255, 0.03) 0px,
+                    rgba(255, 255, 255, 0.03) 2px,
+                    transparent 2px,
+                    transparent 28px
+                ),
+                linear-gradient(180deg, #0b1c3d 0%, #103a78 45%, #071936 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 8px 10px 14px;
+            overflow-x: hidden;
+            border: 4px solid var(--gold);
+        }
+
+        /* Slanted "King of Ludo" Banner */
+        .top-banner-wrap {
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+            overflow: hidden;
+            padding: 6px 0;
+        }
+
+        .top-banner {
+            width: 112%;
+            background: linear-gradient(180deg, #1d74c8 0%, #0d4a8a 100%);
+            border-top: 4px solid var(--gold);
+            border-bottom: 4px solid var(--gold);
+            transform: rotate(-4deg);
+            padding: 8px 0;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+        }
+
+        .top-banner h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(1.7rem, 6vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #ffe600 0%, #fff7b2 35%, #ff9d00 50%, #fff7b2 65%, #ffe600 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: nameShimmer 2.8s linear infinite, namePulse 1.8s ease-in-out infinite alternate;
+            filter: drop-shadow(0 4px 0 #1e1b4b) drop-shadow(0 0 10px rgba(255, 215, 0, 0.55));
+        }
+
+        @keyframes nameShimmer {
+            0%   { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes namePulse {
+            from { transform: scale(1); }
+            to   { transform: scale(1.06); }
+        }
+
+        /* Setup Screen */
+        #setup-screen {
+            background: linear-gradient(180deg, #123e7e 0%, #0b2652 100%);
+            padding: 26px 22px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+            max-width: 370px;
+            width: 100%;
+            border: 3px solid var(--gold);
+        }
+
+        #setup-screen h2 {
+            font-size: 1.25rem;
+            color: #ffe600;
+            margin-bottom: 6px;
+        }
+
+        #setup-screen p {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            margin-bottom: 18px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        button {
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.12s ease, filter 0.15s ease;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .mode-btn {
+            background: linear-gradient(180deg, #1e5aa8, #123a73);
+            color: white;
+            padding: 12px;
+            font-size: 1rem;
+            border: 2px solid #60a5fa;
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(180deg, #00b853, #007a36);
+            border-color: var(--gold);
+            box-shadow: 0 0 14px rgba(0, 184, 83, 0.6);
+        }
+
+        #start-btn {
+            background: linear-gradient(180deg, #ffd700 0%, #f59e0b 100%);
+            color: #1e1b4b;
+            width: 100%;
+            font-size: 1.15rem;
+            padding: 13px;
+            border: 2px solid #fff;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Game Screen */
+        #game-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .board-wrapper {
+            width: min(94vw, 480px);
+            aspect-ratio: 1 / 1;
+            background: #ffffff;
+            border: 4px solid #ffffff;
+            border-radius: 6px;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+            position: relative;
+        }
+
+        .board-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            display: grid;
+            grid-template-columns: repeat(15, 1fr);
+            grid-template-rows: repeat(15, 1fr);
+        }
+
+        .cell {
+            border: 1px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: #ffffff;
+        }
+
+        /* Home Bases */
+        .base {
+            grid-column: span 6;
+            grid-row: span 6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13%;
+            position: relative;
+        }
+
+        .base-red { background: var(--red); }
+        .base-green { background: var(--green); }
+        .base-yellow { background: var(--yellow); }
+        .base-blue { background: var(--blue); }
+
+        .base-label {
+            position: absolute;
+            font-size: clamp(0.65rem, 2.4vw, 0.9rem);
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 0 2px 3px rgba(0, 0, 0, 0.65);
+            letter-spacing: 0.4px;
+            pointer-events: none;
+            z-index: 5;
+        }
+        .base-green .base-label { top: 2.5%; }
+        .base-blue .base-label { bottom: 2.5%; }
+        .base-red .base-label { top: 2.5%; }
+        .base-yellow .base-label { bottom: 2.5%; }
+
+        .base-inner {
+            background: #ffffff;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 16%;
+            padding: 14%;
+        }
+
+        .spot {
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 2px solid rgba(0, 0, 0, 0.15);
+        }
+
+        .spot.red { background: var(--red); }
+        .spot.green { background: var(--green); }
+        .spot.yellow { background: var(--yellow); }
+        .spot.blue { background: var(--blue); }
+
+        /* Center Home */
+        .center-home {
+            grid-column: 7 / span 3;
+            grid-row: 7 / span 3;
+            background: conic-gradient(
+                var(--green) 0deg 45deg,
+                var(--yellow) 45deg 135deg,
+                var(--blue) 135deg 225deg,
+                var(--red) 225deg 315deg,
+                var(--green) 315deg 360deg
+            );
+            position: relative;
+        }
+
+        /* Colored Path Cells */
+        .path-red { background: var(--red); border-color: rgba(0, 0, 0, 0.18); }
+        .path-green { background: var(--green); border-color: rgba(0, 0, 0, 0.18); }
+        .path-yellow { background: var(--yellow); border-color: rgba(0, 0, 0, 0.18); }
+        .path-blue { background: var(--blue); border-color: rgba(0, 0, 0, 0.18); }
+
+        /* Outlined Star matching the image */
+        .safe-star::after {
+            content: '☆';
+            color: #475569;
+            font-size: clamp(0.85rem, 3vw, 1.3rem);
+            position: absolute;
+            pointer-events: none;
+            line-height: 1;
+        }
+
+        /* Classic White-Bordered Teardrop Pin Gotiyan */
+        .token {
+            width: 98%;
+            height: 118%;
+            position: absolute;
+            z-index: 10;
+            cursor: default;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            user-select: none;
+            transform: translateY(-12%);
+            filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45));
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .token svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .token.movable {
+            cursor: pointer;
+            animation: tokenPulse 0.6s infinite alternate ease-in-out;
+            z-index: 30;
+        }
+
+        .token.hopping {
+            animation: tokenHop 0.16s ease-out;
+            z-index: 40;
+        }
+
+        @keyframes tokenHop {
+            0%   { transform: translateY(-12%) scale(1); }
+            50%  { transform: translateY(-34%) scale(1.25); }
+            100% { transform: translateY(-12%) scale(1); }
+        }
+
+        @keyframes tokenPulse {
+            from { transform: translateY(-12%) scale(1); filter: drop-shadow(0 0 3px #fff) drop-shadow(0 3px 4px rgba(0,0,0,0.5)); }
+            to   { transform: translateY(-20%) scale(1.22); filter: drop-shadow(0 0 10px #ffe600) drop-shadow(0 0 6px #fff); }
+        }
+
+        /* Clean stacking */
+        .cell .token:nth-child(2) { transform: translate(-22%, -18%) scale(0.75); }
+        .cell .token:nth-child(3) { transform: translate(22%, -4%) scale(0.75); }
+        .cell .token:nth-child(4) { transform: translate(-22%, 6%) scale(0.75); }
+
+        /* Pointer Arrow above Dice */
+        .dice-pointer {
+            width: 0;
+            height: 0;
+            border-left: 16px solid transparent;
+            border-right: 16px solid transparent;
+            border-top: 20px solid #f59e0b;
+            filter: drop-shadow(0 3px 0 #b45309);
+            margin-bottom: -4px;
+            animation: arrowBounce 0.7s infinite alternate ease-in-out;
+        }
+
+        @keyframes arrowBounce {
+            from { transform: translateY(0); }
+            to   { transform: translateY(-6px); }
+        }
+
+        /* Bottom Bar matching the Image */
+        .bottom-bar {
+            width: min(94vw, 480px);
+            background: linear-gradient(180deg, #1b5fa8 0%, #0d3a6e 100%);
+            border: 3px solid var(--gold);
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 6px 10px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+            position: relative;
+        }
+
+        .player-slot {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: clamp(0.95rem, 3.2vw, 1.25rem);
+            color: #ffe600;
+            text-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
+        }
+
+        .player-slot.right {
+            justify-content: flex-end;
+        }
+
+        .player-slot.inactive {
+            opacity: 0.45;
+        }
+
+        .slot-pin {
+            width: 34px;
+            height: 40px;
+            flex-shrink: 0;
+        }
+
+        /* Center Dice Frame */
+        .dice-box {
+            background: linear-gradient(180deg, #fef2f2 0%, #e2e8f0 100%);
+            padding: 5px;
+            border-radius: 12px;
+            border: 2px solid #f472b6;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+            margin: -10px 6px;
+        }
+
+        #dice-btn {
+            width: 54px;
+            height: 54px;
+            border-radius: 10px;
+            background: linear-gradient(145deg, #38bdf8, #0284c7);
+            padding: 7px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 2px;
+            border: 2px solid #ffffff;
+            box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+        }
+
+        #dice-btn.rolling {
+            animation: diceTumble 0.16s linear infinite;
+        }
+
+        @keyframes diceTumble {
+            0%   { transform: rotate(0deg) scale(1.06); }
+            50%  { transform: rotate(180deg) scale(0.94); }
+            100% { transform: rotate(360deg) scale(1.06); }
+        }
+
+        #dice-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .pip {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+            align-self: center;
+            justify-self: center;
+            visibility: hidden;
+        }
+
+        .pip.show {
+            visibility: visible;
+        }
+
+        /* Sound Button (tiny floating icon top-right) */
+        #sound-btn {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(10, 42, 94, 0.85);
+            color: #ffe600;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+        }
+
+        /* Custom Winner Modal */
+        #win-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 25, 54, 0.88);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-card {
+            background: linear-gradient(180deg, #1b5fa8, #0b2652);
+            border: 3px solid var(--gold);
+            border-radius: 18px;
+            padding: 30px 26px;
+            text-align: center;
+            max-width: 340px;
+            width: 100%;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+        }
+
+        .modal-card h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.9rem;
+            color: #ffe600;
+            margin-bottom: 8px;
+        }
+
+        .modal-card p {
+            font-size: 1.15rem;
+            margin-bottom: 22px;
+        }
+
+        .modal-btn {
+            background: linear-gradient(180deg, #ffd700, #f59e0b);
+            color: #1e1b4b;
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="sound-btn" onclick="toggleSound()" title="Sound ON/OFF">🔊</button>
+
+    <!-- Slanted Title Banner -->
+    <div class="top-banner-wrap">
+        <div class="top-banner">
+            <h1>ADNAN SHAH</h1>
+        </div>
+    </div>
+
+    <!-- Setup Screen -->
+    <div id="setup-screen">
+        <h2>Game Mode Choose Karo</h2>
+        <p>You vs Computer ya doston ke saath khelein</p>
+        <div class="btn-group">
+            <button class="mode-btn active" data-mode="cpu" onclick="selectMode('cpu')">You vs Computer</button>
+            <button class="mode-btn" data-mode="2" onclick="selectMode('2')">2 Players</button>
+            <button class="mode-btn" data-mode="3" onclick="selectMode('3')">3 Players</button>
+            <button class="mode-btn" data-mode="4" onclick="selectMode('4')">4 Players</button>
+        </div>
+        <button id="start-btn" onclick="startGame()">Play Now</button>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen">
+        <div class="board-wrapper">
+            <div class="board-container" id="board"></div>
+        </div>
+
+        <div class="dice-pointer" id="dice-pointer"></div>
+
+        <div class="bottom-bar">
+            <div class="player-slot left" id="slot-left">
+                <div class="slot-pin" id="pin-left"></div>
+                <span id="label-left">You</span>
+            </div>
+
+            <div class="dice-box">
+                <button id="dice-btn" onclick="rollDice()" aria-label="Roll Dice">
+                    <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+                    <span class="pip"></span><span class="pip show"></span><span class="pip"></span>
+                    <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+                </button>
+            </div>
+
+            <div class="player-slot right" id="slot-right">
+                <span id="label-right">Com</span>
+                <div class="slot-pin" id="pin-right"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Victory Modal -->
+    <div id="win-modal">
+        <div class="modal-card">
+            <h2>🏆 Winner!</h2>
+            <p id="win-text">You Win!</p>
+            <button class="modal-btn" onclick="resetToSetup()">Play Again</button>
+        </div>
+    </div>
+
+    <script>
+        const COLORS = ['red', 'green', 'yellow', 'blue'];
+        const COLOR_HEX = {
+            red: '#e52521',
+            green: '#009944',
+            yellow: '#ffde00',
+            blue: '#22a7f0'
+        };
+        const DICE_GRADIENTS = {
+            red:    'linear-gradient(145deg, #f87171, #dc2626)',
+            green:  'linear-gradient(145deg, #4ade80, #16a34a)',
+            yellow: 'linear-gradient(145deg, #fde047, #ca8a04)',
+            blue:   'linear-gradient(145deg, #38bdf8, #0284c7)'
+        };
+        const PIN_COLORS = {
+            red:    { main: '#e52521', dark: '#991b1b', light: '#ff7675', ring: '#5c1414' },
+            green:  { main: '#009944', dark: '#065f46', light: '#4ade80', ring: '#064e3b' },
+            yellow: { main: '#ffde00', dark: '#a16207', light: '#fef08a', ring: '#713f12' },
+            blue:   { main: '#22a7f0', dark: '#0369a1', light: '#7dd3fc', ring: '#5c1e1e' }
+        };
+
+        function getPinSVG(color) {
+            const c = PIN_COLORS[color];
+            return `
+                <svg viewBox="0 0 64 76" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <ellipse cx="32" cy="61" rx="16" ry="8" fill="#ffffff" stroke="${c.ring}" stroke-width="3.5"/>
+                    <ellipse cx="32" cy="61" rx="10" ry="4.5" fill="${c.dark}" opacity="0.3"/>
+                    <path d="M32 61 C26 51, 10 38, 10 25 A22 22 0 1 1 54 25 C54 38, 38 51, 32 61 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+                    <circle cx="32" cy="25" r="12.5" fill="${c.main}" stroke="${c.dark}" stroke-width="2"/>
+                    <ellipse cx="27.5" cy="20" rx="4.5" ry="2.8" transform="rotate(-30 27.5 20)" fill="${c.light}" opacity="0.85"/>
+                </svg>
+            `;
+        }
+
+        const DICE_PIP_MAP = {
+            1: [4],
+            2: [0, 8],
+            3: [0, 4, 8],
+            4: [0, 2, 6, 8],
+            5: [0, 2, 4, 6, 8],
+            6: [0, 2, 3, 5, 6, 8]
+        };
+
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-btn').innerText = soundEnabled ? '🔊' : '🔇';
+        }
+
+        function playTone(freq, duration, type = 'sine', volume = 0.12, delay = 0) {
+            if (!soundEnabled) return;
+            try {
+                ensureAudio();
+                if (!audioCtx) return;
+                const start = audioCtx.currentTime + delay;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, start);
+                gain.gain.setValueAtTime(volume, start);
+                gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(start);
+                osc.stop(start + duration);
+            } catch (e) {}
+        }
+
+        function playDiceRollSound() {
+            if (!soundEnabled) return;
+            try {
+                ensureAudio();
+                if (!audioCtx) return;
+
+                // Helper for a crisp plastic-on-board dice click
+                const click = (time, pitch, vol) => {
+                    // Short filtered noise burst for realistic rattle texture
+                    const bufSize = Math.floor(audioCtx.sampleRate * 0.025);
+                    const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+                    const data = buf.getChannelData(0);
+                    for (let i = 0; i < bufSize; i++) {
+                        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.25));
+                    }
+                    const noise = audioCtx.createBufferSource();
+                    noise.buffer = buf;
+
+                    const filter = audioCtx.createBiquadFilter();
+                    filter.type = 'bandpass';
+                    filter.frequency.setValueAtTime(pitch, time);
+                    filter.Q.setValueAtTime(3.2, time);
+
+                    const gain = audioCtx.createGain();
+                    gain.gain.setValueAtTime(vol, time);
+                    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.03);
+
+                    noise.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    noise.start(time);
+                    noise.stop(time + 0.03);
+
+                    // Subtle hollow plastic body knock
+                    const osc = audioCtx.createOscillator();
+                    const oGain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(pitch * 0.45, time);
+                    osc.frequency.exponentialRampToValueAtTime(pitch * 0.18, time + 0.025);
+                    oGain.gain.setValueAtTime(vol * 0.5, time);
+                    oGain.gain.exponentialRampToValueAtTime(0.001, time + 0.025);
+
+                    osc.connect(oGain);
+                    oGain.connect(audioCtx.destination);
+                    osc.start(time);
+                    osc.stop(time + 0.025);
+                };
+
+                const now = audioCtx.currentTime;
+                // Natural decelerating bounce timings like a real dice roll
+                const bounces = [0.00, 0.045, 0.095, 0.145, 0.205, 0.275, 0.355];
+                bounces.forEach((offset, i) => {
+                    const pitch = 1400 + Math.random() * 700 - (i * 90);
+                    const vol = 0.28 - (i * 0.025);
+                    click(now + offset, pitch, Math.max(vol, 0.12));
+                });
+
+                // Solid final landing tap
+                click(now + 0.41, 820, 0.32);
+            } catch (e) {}
+        }
+
+        function playStepSound() {
+            playTone(340, 0.045, 'triangle', 0.15, 0);
+            playTone(680, 0.03, 'sine', 0.1, 0.012);
+        }
+
+        // Preload voices so girl voice plays instantly when a token is cut
+        let cachedGirlVoice = null;
+        function loadGirlVoice() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices.length) return;
+            cachedGirlVoice = voices.find(v =>
+                /female|girl|zira|samantha|victoria|karen|veena|lekha|heera|kalpana|priya|aditi|neerja|google uk english female|google हिन्दी/i.test(v.name)
+            ) || voices.find(v => /en|hi/i.test(v.lang)) || voices[0];
+        }
+        if ('speechSynthesis' in window) {
+            loadGirlVoice();
+            window.speechSynthesis.onvoiceschanged = loadGirlVoice;
+        }
+
+        function playCutSound() {
+            if (!soundEnabled) return;
+            try {
+                // Quick funny "bonk" effect before the voice
+                playTone(460, 0.08, 'triangle', 0.1, 0);
+
+                // Expressive girl voice saying "Aaaa!"
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    if (!cachedGirlVoice) loadGirlVoice();
+                    const utter = new SpeechSynthesisUtterance('Aaaa!');
+                    if (cachedGirlVoice) utter.voice = cachedGirlVoice;
+                    utter.pitch = 2.0;  // Higher, cute girl pitch
+                    utter.rate = 0.82;  // Slightly stretched "Aaaa!"
+                    utter.volume = 1;
+                    window.speechSynthesis.speak(utter);
+                } else {
+                    playTone(520, 0.18, 'sine', 0.16, 0.06);
+                }
+            } catch (e) {}
+        }
+
+        function playHomeSound() {
+            playTone(587.33, 0.14, 'triangle', 0.14, 0);
+            playTone(880, 0.22, 'sine', 0.16, 0.1);
+        }
+
+        function playWinSound() {
+            [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => playTone(n, 0.28, 'triangle', 0.15, i * 0.12));
+        }
+
+        function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+        function renderDiceFace(value) {
+            const pips = document.querySelectorAll('#dice-btn .pip');
+            const active = DICE_PIP_MAP[value] || DICE_PIP_MAP[6];
+            pips.forEach((p, idx) => p.classList.toggle('show', active.includes(idx)));
+        }
+
+        const MAIN_TRACK = [
+            [6,1],[6,2],[6,3],[6,4],[6,5],
+            [5,6],[4,6],[3,6],[2,6],[1,6],[0,6],
+            [0,7],[0,8],
+            [1,8],[2,8],[3,8],[4,8],[5,8],
+            [6,9],[6,10],[6,11],[6,12],[6,13],[6,14],
+            [7,14],[8,14],
+            [8,13],[8,12],[8,11],[8,10],[8,9],
+            [9,8],[10,8],[11,8],[12,8],[13,8],[14,8],
+            [14,7],[14,6],
+            [13,6],[12,6],[11,6],[10,6],[9,6],
+            [8,5],[8,4],[8,3],[8,2],[8,1],[8,0],
+            [7,0],[6,0]
+        ];
+
+        const START_INDEX = { red: 0, green: 13, yellow: 26, blue: 39 };
+        const SAFE_INDICES = [0, 8, 13, 21, 26, 34, 39, 47];
+        const HOME_PATHS = {
+            red:    [[7,1],[7,2],[7,3],[7,4],[7,5]],
+            green:  [[1,7],[2,7],[3,7],[4,7],[5,7]],
+            yellow: [[7,13],[7,12],[7,11],[7,10],[7,9]],
+            blue:   [[13,7],[12,7],[11,7],[10,7],[9,7]]
+        };
+
+        let gameMode = 'cpu';
+        let activePlayers = ['blue', 'green'];
+        let cpuPlayers = ['green'];
+        let turnIndex = 0;
+        let diceValue = 6;
+        let hasRolled = false;
+        let isMoving = false;
+        let tokens = {};
+
+        function selectMode(mode) {
+            gameMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.mode === mode);
+            });
+        }
+
+        function startGame() {
+            if (gameMode === 'cpu') {
+                activePlayers = ['blue', 'green'];
+                cpuPlayers = ['green'];
+            } else if (gameMode === '2') {
+                activePlayers = ['blue', 'green'];
+                cpuPlayers = [];
+            } else if (gameMode === '3') {
+                activePlayers = ['blue', 'red', 'green'];
+                cpuPlayers = [];
+            } else {
+                activePlayers = ['blue', 'red', 'green', 'yellow'];
+                cpuPlayers = [];
+            }
+
+            COLORS.forEach(c => tokens[c] = [-1, -1, -1, -1]);
+            turnIndex = 0;
+            hasRolled = false;
+            isMoving = false;
+
+            document.getElementById('setup-screen').style.display = 'none';
+            document.getElementById('win-modal').style.display = 'none';
+            document.getElementById('game-screen').style.display = 'flex';
+            renderDiceFace(6);
+
+            buildBoard();
+            renderTokens();
+            updateTurnUI();
+        }
+
+        function resetToSetup() {
+            document.getElementById('win-modal').style.display = 'none';
+            document.getElementById('game-screen').style.display = 'none';
+            document.getElementById('setup-screen').style.display = 'block';
+        }
+
+        function buildBoard() {
+            const board = document.getElementById('board');
+            board.innerHTML = '';
+
+            const isBase = (r, c) => (r < 6 && c < 6) || (r < 6 && c > 8) || (r > 8 && c < 6) || (r > 8 && c > 8);
+            const isCenter = (r, c) => (r >= 6 && r <= 8 && c >= 6 && c <= 8);
+
+            for (let r = 0; r < 15; r++) {
+                for (let c = 0; c < 15; c++) {
+                    if (r === 0 && c === 0) board.appendChild(createBase('red', (gameMode === '3' || gameMode === '4') ? 'Red' : ''));
+                    if (r === 0 && c === 9) board.appendChild(createBase('green', gameMode === 'cpu' ? 'Computer' : 'Green'));
+                    if (r === 9 && c === 0) board.appendChild(createBase('blue', gameMode === 'cpu' ? 'You' : 'Blue'));
+                    if (r === 9 && c === 9) board.appendChild(createBase('yellow', gameMode === '4' ? 'Yellow' : ''));
+                    if (r === 6 && c === 6) {
+                        const center = document.createElement('div');
+                        center.className = 'center-home';
+                        center.id = 'cell-center';
+                        board.appendChild(center);
+                    }
+
+                    if (isBase(r, c) || isCenter(r, c)) continue;
+
+                    const cell = document.createElement('div');
+                    cell.className = 'cell';
+                    cell.id = `cell-${r}-${c}`;
+
+                    COLORS.forEach(color => {
+                        if (HOME_PATHS[color].some(p => p[0] === r && p[1] === c)) {
+                            cell.classList.add(`path-${color}`);
+                        }
+                    });
+
+                    const trackIdx = MAIN_TRACK.findIndex(p => p[0] === r && p[1] === c);
+                    if (trackIdx !== -1) {
+                        if (trackIdx === START_INDEX.red) cell.classList.add('path-red');
+                        if (trackIdx === START_INDEX.green) cell.classList.add('path-green');
+                        if (trackIdx === START_INDEX.yellow) cell.classList.add('path-yellow');
+                        if (trackIdx === START_INDEX.blue) cell.classList.add('path-blue');
+                        if (SAFE_INDICES.includes(trackIdx)) cell.classList.add('safe-star');
+                    }
+
+                    board.appendChild(cell);
+                }
+            }
+        }
+
+        function createBase(color, labelText) {
+            const base = document.createElement('div');
+            base.className = `base base-${color}`;
+            if (labelText) {
+                const lbl = document.createElement('div');
+                lbl.className = 'base-label';
+                lbl.innerText = labelText;
+                base.appendChild(lbl);
+            }
+            const inner = document.createElement('div');
+            inner.className = 'base-inner';
+            for (let i = 0; i < 4; i++) {
+                const spot = document.createElement('div');
+                spot.className = `spot ${color}`;
+                spot.id = `base-${color}-${i}`;
+                inner.appendChild(spot);
+            }
+            base.appendChild(inner);
+            return base;
+        }
+
+        function getCellId(color, pos, tokenIdx) {
+            if (pos === -1) return `base-${color}-${tokenIdx}`;
+            if (pos >= 0 && pos <= 50) {
+                const trackIdx = (START_INDEX[color] + pos) % 52;
+                const [r, c] = MAIN_TRACK[trackIdx];
+                return `cell-${r}-${c}`;
+            }
+            if (pos >= 51 && pos <= 55) {
+                const [r, c] = HOME_PATHS[color][pos - 51];
+                return `cell-${r}-${c}`;
+            }
+            return 'cell-center';
+        }
+
+        function renderTokens(movableIndices = [], hoppingToken = null) {
+            document.querySelectorAll('.token').forEach(el => el.remove());
+            const currentColor = activePlayers[turnIndex];
+            const isHumanTurn = !cpuPlayers.includes(currentColor);
+
+            activePlayers.forEach(color => {
+                tokens[color].forEach((pos, idx) => {
+                    if (pos === 56) return;
+                    const cell = document.getElementById(getCellId(color, pos, idx));
+                    if (!cell) return;
+
+                    const t = document.createElement('div');
+                    t.className = `token ${color}`;
+                    t.innerHTML = getPinSVG(color);
+                    if (hoppingToken && hoppingToken.color === color && hoppingToken.idx === idx) {
+                        t.classList.add('hopping');
+                    }
+                    if (!isMoving && isHumanTurn && color === currentColor && hasRolled && movableIndices.includes(idx)) {
+                        t.classList.add('movable');
+                        t.onclick = () => moveToken(color, idx);
+                    }
+                    cell.appendChild(t);
+                });
+            });
+        }
+
+        function updateTurnUI() {
+            const color = activePlayers[turnIndex];
+            const nextColor = activePlayers[(turnIndex + 1) % activePlayers.length];
+
+            document.getElementById('pin-left').innerHTML = getPinSVG(color === 'green' && gameMode === 'cpu' ? 'blue' : color);
+            document.getElementById('pin-right').innerHTML = getPinSVG(gameMode === 'cpu' ? 'green' : nextColor);
+
+            const isBlueTurn = (color === 'blue');
+            if (gameMode === 'cpu') {
+                document.getElementById('label-left').innerText = 'You';
+                document.getElementById('label-right').innerText = 'Com';
+                document.getElementById('slot-left').classList.toggle('inactive', !isBlueTurn);
+                document.getElementById('slot-right').classList.toggle('inactive', isBlueTurn);
+            } else {
+                const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+                document.getElementById('label-left').innerText = cap(color);
+                document.getElementById('label-right').innerText = cap(nextColor);
+                document.getElementById('slot-left').classList.remove('inactive');
+                document.getElementById('slot-right').classList.add('inactive');
+            }
+
+            const diceBtn = document.getElementById('dice-btn');
+            diceBtn.style.background = DICE_GRADIENTS[color];
+            diceBtn.disabled = cpuPlayers.includes(color);
+            document.getElementById('dice-pointer').style.visibility = cpuPlayers.includes(color) ? 'hidden' : 'visible';
+
+            if (cpuPlayers.includes(color) && !isMoving && !hasRolled) {
+                setTimeout(rollDice, 700);
+            }
+        }
+
+        function rollDice() {
+            if (hasRolled || isMoving) return;
+            ensureAudio();
+            playDiceRollSound();
+
+            const btn = document.getElementById('dice-btn');
+            btn.disabled = true;
+            btn.classList.add('rolling');
+
+            const flicker = setInterval(() => {
+                renderDiceFace(Math.floor(Math.random() * 6) + 1);
+            }, 60);
+
+            setTimeout(() => {
+                clearInterval(flicker);
+                btn.classList.remove('rolling');
+                diceValue = Math.floor(Math.random() * 6) + 1;
+                renderDiceFace(diceValue);
+                hasRolled = true;
+
+                const color = activePlayers[turnIndex];
+                const movable = [];
+
+                tokens[color].forEach((pos, idx) => {
+                    if (pos === -1 && diceValue === 6) movable.push(idx);
+                    else if (pos >= 0 && pos + diceValue <= 56) movable.push(idx);
+                });
+
+                if (movable.length === 0) {
+                    setTimeout(nextTurn, 850);
+                } else if (cpuPlayers.includes(color)) {
+                    // Simple AI: prefer bringing out of base on 6, otherwise advance furthest token
+                    let choice = movable[0];
+                    const inBase = movable.find(i => tokens[color][i] === -1);
+                    if (inBase !== undefined) choice = inBase;
+                    else choice = movable.reduce((best, i) => tokens[color][i] > tokens[color][best] ? i : best, movable[0]);
+                    setTimeout(() => moveToken(color, choice), 550);
+                } else if (movable.length === 1) {
+                    // Auto-move when only one token can move
+                    renderTokens(movable);
+                    setTimeout(() => moveToken(color, movable[0]), 400);
+                } else {
+                    renderTokens(movable);
+                }
+            }, 420);
+        }
+
+        async function moveToken(color, idx) {
+            if (!hasRolled || isMoving) return;
+            isMoving = true;
+            document.getElementById('dice-btn').disabled = true;
+
+            let pos = tokens[color][idx];
+            let extraTurn = (diceValue === 6);
+
+            if (pos === -1) {
+                tokens[color][idx] = 0;
+                playStepSound();
+                renderTokens([], { color, idx });
+                await sleep(180);
+                pos = 0;
+            } else {
+                for (let step = 0; step < diceValue; step++) {
+                    pos += 1;
+                    tokens[color][idx] = pos;
+                    playStepSound();
+                    renderTokens([], { color, idx });
+                    await sleep(165);
+                }
+            }
+
+            if (pos >= 0 && pos <= 50) {
+                const trackIdx = (START_INDEX[color] + pos) % 52;
+                if (!SAFE_INDICES.includes(trackIdx)) {
+                    activePlayers.forEach(otherColor => {
+                        if (otherColor === color) return;
+                        tokens[otherColor].forEach((oPos, oIdx) => {
+                            if (oPos >= 0 && oPos <= 50) {
+                                const oTrackIdx = (START_INDEX[otherColor] + oPos) % 52;
+                                if (oTrackIdx === trackIdx) {
+                                    tokens[otherColor][oIdx] = -1;
+                                    extraTurn = true;
+                                    playCutSound();
+                                }
+                            }
+                        });
+                    });
+                }
+            }
+
+            if (pos === 56) {
+                extraTurn = true;
+                if (tokens[color].every(p => p === 56)) {
+                    hasRolled = false;
+                    isMoving = false;
+                    renderTokens();
+                    playWinSound();
+                    const winnerName = (gameMode === 'cpu') ? (color === 'blue' ? 'You Win! 🎉' : 'Computer Wins!') : `${color.toUpperCase()} Wins! 🎉`;
+                    document.getElementById('win-text').innerText = winnerName;
+                    document.getElementById('win-modal').style.display = 'flex';
+                    return;
+                } else {
+                    playHomeSound();
+                }
+            }
+
+            hasRolled = false;
+            isMoving = false;
+            renderTokens();
+
+            if (extraTurn) {
+                updateTurnUI();
+            } else {
+                nextTurn();
+            }
+        }
+
+        function nextTurn() {
+            hasRolled = false;
+            turnIndex = (turnIndex + 1) % activePlayers.length;
+            updateTurnUI();
+            renderTokens();
+        }
+    </script>
+</body>
+</html>
