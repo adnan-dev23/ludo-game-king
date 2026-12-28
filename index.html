@@ -461,6 +461,35 @@
             z-index: 50;
         }
 
+        /* Download Button (floating icon next to sound) */
+        #download-btn {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background: rgba(10, 42, 94, 0.85);
+            color: #ffe600;
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 0 12px;
+            height: 38px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            z-index: 50;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        #download-setup-btn {
+            background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+            color: #ffe600;
+            width: 100%;
+            font-size: 0.95rem;
+            padding: 10px;
+            margin-top: 10px;
+            border: 2px solid #94a3b8;
+        }
+
         /* Custom Winner Modal */
         #win-modal {
             display: none;
@@ -508,6 +537,7 @@
 </head>
 <body>
 
+    <button id="download-btn" onclick="downloadGame()" title="Download Game">⬇️ Download</button>
     <button id="sound-btn" onclick="toggleSound()" title="Sound ON/OFF">🔊</button>
 
     <!-- Slanted Title Banner -->
@@ -528,6 +558,7 @@
             <button class="mode-btn" data-mode="4" onclick="selectMode('4')">4 Players</button>
         </div>
         <button id="start-btn" onclick="startGame()">Play Now</button>
+        <button id="download-setup-btn" onclick="downloadGame()">⬇️ Download Offline Game</button>
     </div>
 
     <!-- Game Screen -->
@@ -625,6 +656,23 @@
         function toggleSound() {
             soundEnabled = !soundEnabled;
             document.getElementById('sound-btn').innerText = soundEnabled ? '🔊' : '🔇';
+        }
+
+        function downloadGame() {
+            try {
+                const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'adnan-shah-ludo.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            } catch (e) {
+                console.error('Download failed:', e);
+            }
         }
 
         function playTone(freq, duration, type = 'sine', volume = 0.12, delay = 0) {
