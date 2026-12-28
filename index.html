@@ -1098,8 +1098,8 @@
                     if (inBase !== undefined) choice = inBase;
                     else choice = movable.reduce((best, i) => tokens[color][i] > tokens[color][best] ? i : best, movable[0]);
                     setTimeout(() => moveToken(color, choice), 550);
-                } else if (movable.length === 1) {
-                    // Auto-move when only one token can move
+                } else if (movable.length === 1 && tokens[color][movable[0]] !== -1) {
+                    // Auto-move only if the single movable token is already on the board
                     renderTokens(movable);
                     setTimeout(() => moveToken(color, movable[0]), 400);
                 } else {
